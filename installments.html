@@ -56,8 +56,8 @@ details summary{cursor:pointer;padding:14px 0;font-weight:800;font-size:14.5px;l
 details summary::-webkit-details-marker{display:none}
 details summary::after{content:"+";float:left;color:var(--orange);font-weight:800}
 details[open] summary::after{content:"–"}
-table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:12px}
-th,td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:12px}
+th,td{padding:8px 3px;border-bottom:1px solid var(--line);text-align:right}
 th{font-size:11.5px;color:var(--mut);font-weight:700}
 td.num{font-weight:800;direction:ltr}
 .btn{display:block;width:100%;border:0;border-radius:12px;background:var(--navy);color:#fff;font:800 16px 'Changa';padding:13px;margin-top:12px;text-align:center;cursor:pointer}
@@ -208,7 +208,7 @@ var T={
   note:'حسبة جمع وضرب على أرقامك: المقدم + مجموع الأقساط. من غير فوايد ولا رسوم إدارية.',
   note2:'الحسبة على إن الباقي بيتقسم على عدد الأقساط بالساوي، من غير فوايد ولا رسوم إدارية.',
   sched:'الجدول سنة بسنة',
-  thYear:'السنة', thCount:'عدد الأقساط', thYearAmt:'المدفوع في السنة', thPaid:'إجمالي مدفوع',
+  thYear:'السنة', thCount:'عدد الأقساط', thYearAmt:'المدفوع في السنة', thPaid:'إجمالي مدفوع', thLeft:'المتبقي',
   leadTitle:'عايز الحسبة كاملة على واتساب؟', leadSub:'سيب اسمك ورقمك، ونبعتهالك على واتساب أو نكلمك نشرحلك الأرقام.',
   yourName:'اسمك', yourPhone:'رقم الموبايل', namePh:'اسمك',
   waBtn:'ابعتلي الحسبة واتساب', callBtn:'محتاج حد يشرحلي',
@@ -240,7 +240,7 @@ var T={
   note:'Simple arithmetic on your numbers: down payment + all installments. No interest and no admin fees.',
   note2:'This splits the remaining amount equally over the installments, with no interest and no admin fees.',
   sched:'Year by year',
-  thYear:'Year', thCount:'Installments', thYearAmt:'Paid this year', thPaid:'Total paid',
+  thYear:'Year', thCount:'Installments', thYearAmt:'Paid this year', thPaid:'Total paid', thLeft:'Remaining',
   leadTitle:'Want the full breakdown on WhatsApp?', leadSub:'Leave your name and number and we will send it over, or call you to walk through the numbers.',
   yourName:'Your name', yourPhone:'Mobile number', namePh:'Your name',
   waBtn:'Send it to me on WhatsApp', callBtn:'I need someone to explain',
@@ -395,10 +395,11 @@ function render(){
   out.className='outbox on';
   last={mode:mode,r:r,lbl:lbl,val:val,sub:sub};
 
-  var h='<table><tr><th>'+t('thYear')+'</th><th>'+t('thCount')+'</th><th>'+t('thYearAmt')+'</th><th>'+t('thPaid')+'</th></tr>';
-  h+='<tr><td>—</td><td>—</td><td class="num">'+fmt(r.down)+'</td><td class="num">'+fmt(r.down)+'</td></tr>';
+  var tot=r.total;
+  var h='<table><tr><th>'+t('thYear')+'</th><th>'+t('thCount')+'</th><th>'+t('thYearAmt')+'</th><th>'+t('thPaid')+'</th><th>'+t('thLeft')+'</th></tr>';
+  h+='<tr><td>—</td><td>—</td><td class="num">'+fmt(r.down)+'</td><td class="num">'+fmt(r.down)+'</td><td class="num">'+fmt(tot-r.down)+'</td></tr>';
   schedule(r).forEach(function(x){
-    h+='<tr><td>'+x.year+'</td><td>'+x.k+'</td><td class="num">'+fmt(x.amt)+'</td><td class="num">'+fmt(x.paid)+'</td></tr>';
+    h+='<tr><td>'+x.year+'</td><td>'+x.k+'</td><td class="num">'+fmt(x.amt)+'</td><td class="num">'+fmt(x.paid)+'</td><td class="num">'+fmt(tot-x.paid)+'</td></tr>';
   });
   h+='</table>';
   document.getElementById('schedBody').innerHTML=h;
